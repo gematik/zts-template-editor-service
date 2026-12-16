@@ -35,6 +35,7 @@ import de.gematik.zts.templateeditor.domain.workspaces.MergeRequestRef
 import de.gematik.zts.templateeditor.domain.workspaces.PipelineRef
 import de.gematik.zts.templateeditor.domain.workspaces.WorkspaceDetails
 import de.gematik.zts.templateeditor.gitlab.commits.GitLabActionBuilder
+import de.gematik.zts.templateeditor.gitlab.exceptions.http.client.GitLabForbiddenException
 import de.gematik.zts.templateeditor.gitlab.exceptions.http.client.GitLabNotFoundException
 import de.gematik.zts.templateeditor.gitlab.exceptions.http.server.GitLabUpstreamException
 import de.gematik.zts.templateeditor.gitlab.fetcher.DetailFetcher
@@ -586,7 +587,9 @@ class WorkspacesAdapter(
                 updatedAt = pipeline.updatedAt,
                 finishedAt = pipeline.finishedAt
             ) }
+            // GitLab returns 403 from /pipelines/latest when no pipeline exists for the ref or CI/CD is unavailable
             .onErrorResume(GitLabNotFoundException::class.java) { Mono.empty() }
+            .onErrorResume(GitLabForbiddenException::class.java) { Mono.empty() }
 
     /**
      * Validates the uploaded file content using InputStream-based validators.

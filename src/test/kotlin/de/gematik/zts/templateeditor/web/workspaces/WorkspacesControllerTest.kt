@@ -23,6 +23,7 @@ package de.gematik.zts.templateeditor.web.workspaces
 
 import de.gematik.zts.templateeditor.domain.workspaces.*
 import de.gematik.zts.templateeditor.gitlab.WorkspacesAdapter
+import de.gematik.zts.templateeditor.gitlab.exceptions.http.client.GitLabForbiddenException
 import de.gematik.zts.templateeditor.web.AuthTestSupport
 import io.mockk.*
 import org.junit.jupiter.api.AfterEach
@@ -78,6 +79,34 @@ class WorkspacesControllerWebTest {
             .jsonPath("$[0].branch").isEqualTo("dev")
 
         verify(exactly = 1) { workspacesAdapter.listBranches("123") }
+    }
+
+    @Test
+    fun `listBranches returns empty JSON array when no branches exist`() {
+        every { workspacesAdapter.listBranches("123") } returns Flux.empty()
+
+        webTestClient.get()
+            .uri("/workspaces?repositoryId=123")
+            .headers { it.setBearerAuth(authTestSupport.bearer()) }
+            .exchange()
+            .expectStatus().isOk
+            .expectBody()
+            .json("[]")
+    }
+
+    @Test
+    fun `listBranches returns clean error response when stream fails after emitting an item`() {
+        val b1 = BranchItem("main", OffsetDateTime.now(), "me")
+        every { workspacesAdapter.listBranches("123") } returns
+            Flux.concat(Flux.just(b1), Flux.error(GitLabForbiddenException()))
+
+        webTestClient.get()
+            .uri("/workspaces?repositoryId=123")
+            .headers { it.setBearerAuth(authTestSupport.bearer()) }
+            .exchange()
+            .expectStatus().isForbidden
+            .expectBody()
+            .jsonPath("$.code").isEqualTo("FORBIDDEN")
     }
 
     @Test

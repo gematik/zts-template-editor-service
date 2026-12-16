@@ -1,25 +1,23 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 #sonarqube = "7.3.0.8198"
 spring-boot = "4.2.0"
-spring-boot-openapi = "3.2.0"
-spring-boot-openapi-gradle-plugin = "1.9.0"
+spring-boot-openapi = "3.2.1"
+spring-boot-openapi-gradle-plugin = "2.1.0"
 spring-dependency-management = "1.1.7"
 commons-lang3 = "3.22.0"
+netty = "4.2.22.Final"
 
 logback = "1.6.8"
 logback-encoder = "9.0"
 janino = "3.1.12"
 kotest-runner-junit = "6.2.7"
-mockk = "1.14.12"
+mockk = "1.14.13"
 spring-mockk = "5.0.1"
 assertj-core = "3.27.7"
-jackson = "3.3.0"
+jackson = "3.3.1"
 mockwebserver = "5.5.1"
 prometheus = "1.18.0"
-
-jackson-com = "2.23.0"
-jackson-annotations = "2.23"
 
 jmh = "1.37"
 jmh-plugin = "0.7.4"
@@ -31,15 +29,8 @@ spring-boot-openapi-starter-webflux = { module = "org.springdoc:springdoc-openap
 spring-boot-starter-security = { module = "org.springframework.boot:spring-boot-starter-security" }
 spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
 spring-boot-jackson = { module = "org.springframework.boot:spring-boot-jackson" }
-jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
-jackson-xml = { module = "tools.jackson.dataformat:jackson-dataformat-xml", version.ref = "jackson" }
-
-jackson-com = { module = "com.fasterxml.jackson.core:jackson-core", version.ref = "jackson-com" }
-jackson-com-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson-com" }
-jackson-tool = { module = "tools.jackson.core:jackson-core", version.ref = "jackson" }
-jackson-tool-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson" }
-
-jackson-com-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations", version.ref = "jackson-annotations" }
+jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin" }
+jackson-xml = { module = "tools.jackson.dataformat:jackson-dataformat-xml" }
 
 spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
 spring-boot-webflux-test = { module = "org.springframework.boot:spring-boot-webflux-test" }
@@ -64,8 +55,10 @@ jmh-generator-annprocess = { module = "org.openjdk.jmh:jmh-generator-annprocess"
 
 mockwebserver = { module = "com.squareup.okhttp3:mockwebserver", version.ref = "mockwebserver" }
 
-# patches
+# dependencyManagement overrides / patches
 commons-lang3 = { module = "org.apache.commons:commons-lang3", version.ref = "commons-lang3" } # fixes CVE-2025-48924 of org.springdoc:springdoc-openapi-starter-webflux-api
+netty-bom = { module = "io.netty:netty-bom", version.ref = "netty" }
+jackson-bom = { module = "tools.jackson:jackson-bom", version.ref = "jackson" }
 
 [bundles]
 spring-boot = [
@@ -92,15 +85,6 @@ test-junit5-kotest = [
     "kotlin-test",
     "kotlin-test-junit5",
     "kotest-runner-junit5",
-]
-
-patches = [
-    "commons-lang3",
-    "jackson-com",
-    "jackson-com-databind",
-    "jackson-com-annotations",
-    "jackson-tool",
-    "jackson-tool-databind"
 ]
 
 [plugins]

@@ -78,7 +78,7 @@ class PayloadSizeLimitFilter(
                 method,
                 request.path,
             )
-            exchange.response.statusCode = HttpStatus.PAYLOAD_TOO_LARGE
+            exchange.response.statusCode = HttpStatus.CONTENT_TOO_LARGE
             return exchange.response.setComplete()
         }
 

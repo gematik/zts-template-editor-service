@@ -332,4 +332,4 @@ See the [LICENSE](./LICENSE) for the specific language governing permissions and
 ## Contact
 We take open source license compliance very seriously. We are always striving to achieve compliance at all times and to improve our processes.
 This software is currently being tested to ensure its technical quality and legal compliance. Your feedback is highly valued.
-If you find any issues or have any suggestions or comments, or if you see any other ways in which we can improve, please reach out to: OSPO@gematk.de.
+If you find any issues or have any suggestions or comments, or if you see any other ways in which we can improve, please reach out to: OSPO@gematik.de.
