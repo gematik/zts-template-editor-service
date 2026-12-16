@@ -38,7 +38,6 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RequestPart
 import org.springframework.web.bind.annotation.RestController
-import reactor.core.publisher.Flux
 import reactor.core.publisher.Mono
 
 @RestController
@@ -50,7 +49,7 @@ class WorkspacesController(
     @GetMapping
     override fun listBranches(
         @RequestParam repositoryId: String,
-    ): Flux<BranchItem> = workspacesAdapter.listBranches(repositoryId)
+    ): Mono<List<BranchItem>> = workspacesAdapter.listBranches(repositoryId).collectList()
 
     @GetMapping("/details")
     override fun details(

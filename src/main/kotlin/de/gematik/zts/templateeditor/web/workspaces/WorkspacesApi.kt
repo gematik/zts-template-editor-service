@@ -47,7 +47,6 @@ import org.springframework.http.codec.multipart.FilePart
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RequestPart
-import reactor.core.publisher.Flux
 import reactor.core.publisher.Mono
 
 @Tag(
@@ -86,7 +85,7 @@ interface WorkspacesApi {
         @Pattern(regexp = "^[0-9]+$", message = "repositoryId must be numeric")
         @Length(max = 20)
         repositoryId: String,
-    ): Flux<BranchItem>
+    ): Mono<List<BranchItem>>
 
     @Operation(
         summary = "Get workspace details for a branch",

@@ -34,7 +34,7 @@ plugins {
 }
 
 group = "de.gematik.zts"
-version = "1.1.1-b119"
+version = "1.1.2-b128"
 description = "template-editor-service"
 
 kotlin {
@@ -73,12 +73,20 @@ configurations.named("jmhRuntimeOnly") {
     extendsFrom(configurations.testRuntimeOnly.get())
 }
 
+dependencyManagement {
+    imports {
+        mavenBom(libs.netty.bom.get().toString())
+        mavenBom(libs.jackson.bom.get().toString())
+    }
+    dependencies {
+        dependency(libs.commons.lang3.get().toString())
+    }
+}
+
 dependencies {
     implementation(libs.bundles.spring.boot)
     implementation(libs.bundles.logback)
     implementation(libs.bundles.jackson)
-
-    implementation(libs.bundles.patches)
 
     implementation(libs.kotlin.stdlib)
     implementation(libs.micromenter.registry.prometheus)

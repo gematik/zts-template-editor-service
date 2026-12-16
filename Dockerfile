@@ -1,4 +1,4 @@
-FROM gematik1/osadl-alpine-openjdk25-jre@sha256:f8b9183ed95b2d695729093887391fe30f77ff195724075ac48cb27c130f5a63
+FROM gematik1/osadl-alpine-openjdk25-jre@sha256:e25896f0ffd97a861a539a62e0d3d13e4d8f58ab083cf45a85a6d05f16ab3d67
 
 # The STOPSIGNAL instruction sets the system call signal that will be sent to the container to exit
 # SIGTERM = 15 - https://de.wikipedia.org/wiki/Signal_(Unix)

@@ -373,7 +373,7 @@ class WorkspacesAdapterTest {
         val projectResp = GitLabProjectResp("main")
         val title = "msg"
 
-        val mono = method.invoke(adapter, projectResp, "feature", "123", title) as Mono<MergeRequestRef?>
+        val mono = method.invoke(adapter, projectResp, "feature", "123", title) as Mono<*>
         mono.block()
 
         val components = mrPostUriSlot.captured
@@ -524,6 +524,35 @@ class WorkspacesAdapterTest {
         every { gl.getFlux(clazz = GitLabBranchDto::class.java, query = any()) } returns Flux.error(GitLabHttpException(404, "404"))
         val list = adapter.listBranches("123").collectList().block()!!
         assertThat(list).isEmpty()
+    }
+
+    @Test
+    fun `listBranches - treats 403 from pipelines latest as missing pipeline`() {
+        val mainBranch = GitLabBranchDto(name = "main", default = true, protected = true)
+        val newBranch = GitLabBranchDto(name = "feature-no-pipeline", default = false, protected = false)
+        val commitMini = GitLabCommitMiniDto("2024-01-01T00:00:00Z", "me")
+        val pipelineDto = GitLabPipelineDto(42, "success", "http://pipeline-url", "2024-01-01T00:00:00Z", "2025-01-01T00:00:00Z")
+
+        every { gl.getFlux(clazz = GitLabBranchDto::class.java, query = any()) } returns Flux.just(mainBranch, newBranch)
+        every { gl.getFlux(clazz = GitLabCommitMiniDto::class.java, query = any()) } returns Flux.just(commitMini)
+        every { gl.getFlux(clazz = GitLabMergeRequestDto::class.java, query = any()) } returns Flux.empty()
+        every { gl.getFlux(clazz = GitLabPipelineDto::class.java, query = any()) } answers {
+            val queryFn = arg<(UriBuilder) -> UriBuilder>(2)
+            val uri = queryFn(UriComponentsBuilder.newInstance()).build()
+            if (uri.query == "ref=main") {
+                Flux.just(pipelineDto)
+            } else {
+                Flux.error(GitLabHttpException(403, "403 Forbidden"))
+            }
+        }
+
+        val list = adapter.listBranches("123").collectList().block()!!
+        val byBranch = list.associateBy { it.branch }
+
+        assertThat(byBranch).containsOnlyKeys("main", "feature-no-pipeline")
+        assertThat(byBranch["main"]!!.pipelineRef).isNotNull
+        assertThat(byBranch["main"]!!.pipelineRef!!.id).isEqualTo(42)
+        assertThat(byBranch["feature-no-pipeline"]!!.pipelineRef).isNull()
     }
 
     @Test

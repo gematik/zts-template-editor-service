@@ -1,6 +1,24 @@
 # Release Notes
 
+## 1.1.2 (2026-12)
+
+### changed
+
+- Updated dependencies
+- Updated Docker Image
+
+### fixed
+
+- Handled HTTP 403 responses from GitLab `/pipelines/latest` as missing pipeline information in `GET /workspaces`
+- Buffered `GET /workspaces` response (`Mono<List<BranchItem>>`) to prevent partial `200 OK` commits and `UnsupportedOperationException` on mid-stream errors
+
+### removed
+
+- Jackson 2.x from Dependency List
+
 ## 1.1.1 (2026-11)
+
+### changed
 
 - Updated dependencies and docker image
 
